@@ -584,17 +584,19 @@ img {
 
 .presentation-main-frame {
   position: relative;
-  border-radius: var(--radius-lg);
-  overflow: hidden;
-  box-shadow: var(--shadow-lg);
-  border: 1px solid var(--bg-warm-border);
-  background: #FFFFFF;
+  border-radius: 0;
+  overflow: visible;
+  box-shadow: none;
+  border: none;
+  background: transparent;
+  padding: 10px 0;
 }
 
 .presentation-main-frame img {
   width: 100%;
-  aspect-ratio: 16 / 11;
-  object-fit: cover;
+  height: auto;
+  object-fit: contain;
+  display: block;
 }
 
 .presentation-features-grid {
