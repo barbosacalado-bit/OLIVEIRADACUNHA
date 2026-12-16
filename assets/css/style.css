@@ -1,5 +1,5 @@
 /* ===================================================================
-   DRA. MARCILENE CUNHA — ADVOCACIA
+   ADVOCACIA OLIVEIRA DA CUNHA — ADVOCACIA ESPECIALIZADA
    Design System & Premium Architectural Stylesheet
    Paleta Oficial: Ouro (#B19154) | Champanhe (#D9C59D) | Bordô (#591115)
    Tipografia: Cinzel (Títulos) | Montserrat (Textos e Componentes)
@@ -402,7 +402,7 @@ img {
   gap: 16px;
 }
 
-/* Hero Visual & Fotografia da Dra. Marcilene */
+/* Hero Visual & Atmosfera Jurídica */
 .hero-visual {
   position: relative;
   display: flex;
@@ -539,7 +539,7 @@ img {
 }
 
 /* ===================================================================
-   SEÇÃO 02 — APRESENTAÇÃO DA ADVOGADA (Dra. Marcilene Cunha)
+   SEÇÃO 02 — APRESENTAÇÃO INSTITUCIONAL (Advocacia Oliveira da Cunha)
    =================================================================== */
 .presentation-section {
   padding: 70px 0 100px 0;
