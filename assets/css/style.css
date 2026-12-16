@@ -413,14 +413,14 @@ img {
 .hero-portrait-frame {
   position: relative;
   width: 100%;
-  max-width: 480px;
-  aspect-ratio: 3 / 4;
+  max-width: 560px;
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border: none;
   box-shadow: none;
   background: transparent;
-  -webkit-mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0.2) 82%, transparent 98%);
-  mask-image: radial-gradient(ellipse 68% 68% at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.72) 60%, rgba(0, 0, 0, 0.2) 82%, transparent 98%);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.22) 82%, transparent 98%);
+  mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.22) 82%, transparent 98%);
 }
 
 .hero-portrait-img {
@@ -428,8 +428,7 @@ img {
   height: 100%;
   object-fit: cover;
   object-position: center center;
-  opacity: 0.92;
-  filter: saturate(1.05) contrast(1.04);
+  filter: saturate(1.04) contrast(1.05);
 }
 
 /* Transição Curva Inferior */
