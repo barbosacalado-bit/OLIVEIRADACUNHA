@@ -344,7 +344,7 @@ img {
    =================================================================== */
 .hero-section {
   position: relative;
-  background: radial-gradient(circle at 75% 30%, #4D0E12 0%, #2A0608 60%, #170304 100%);
+  background: radial-gradient(circle at 22% 40%, #4D0E12 0%, #2A0608 52%, #140203 100%);
   color: #FFFFFF;
   padding-top: 150px;
   padding-bottom: 140px;
@@ -354,10 +354,10 @@ img {
 .hero-bg-accent {
   position: absolute;
   top: -100px;
-  right: -100px;
+  left: -100px;
   width: 600px;
   height: 600px;
-  background: radial-gradient(circle, rgba(177, 145, 84, 0.15) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(177, 145, 84, 0.14) 0%, transparent 70%);
   filter: blur(50px);
   pointer-events: none;
 }
@@ -402,7 +402,7 @@ img {
   gap: 16px;
 }
 
-/* Hero Visual & Atmosfera Jurídica */
+/* Hero Visual & Retrato Editorial */
 .hero-visual {
   position: relative;
   display: flex;
@@ -413,22 +413,23 @@ img {
 .hero-portrait-frame {
   position: relative;
   width: 100%;
-  max-width: 560px;
-  aspect-ratio: 4 / 3;
+  max-width: 460px;
+  aspect-ratio: 4 / 5;
   overflow: hidden;
   border: none;
   box-shadow: none;
   background: transparent;
-  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.22) 82%, transparent 98%);
-  mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.78) 58%, rgba(0, 0, 0, 0.22) 82%, transparent 98%);
+  -webkit-mask-image: radial-gradient(closest-side at 50% 45%, #000000 18%, rgba(0, 0, 0, 0.62) 48%, rgba(0, 0, 0, 0.16) 78%, transparent 96%);
+  mask-image: radial-gradient(closest-side at 50% 45%, #000000 18%, rgba(0, 0, 0, 0.62) 48%, rgba(0, 0, 0, 0.16) 78%, transparent 96%);
 }
 
 .hero-portrait-img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center center;
-  filter: saturate(1.04) contrast(1.05);
+  object-position: center top;
+  opacity: 0.44;
+  filter: saturate(0.82) contrast(1.04) brightness(0.92);
 }
 
 /* Transição Curva Inferior */
@@ -539,12 +540,34 @@ img {
 }
 
 /* ===================================================================
-   SEÇÃO 02 — APRESENTAÇÃO INSTITUCIONAL (Advocacia Oliveira da Cunha)
+   SEÇÃO 02 — APRESENTAÇÃO INSTITUCIONAL (Faixa Pergaminho Antigo)
    =================================================================== */
 .presentation-section {
-  padding: 70px 0 100px 0;
-  background-color: var(--bg-warm-light);
+  padding: 85px 0 105px 0;
+  background:
+    radial-gradient(ellipse 68% 68% at 38% 48%, rgba(252, 249, 243, 0.72) 0%, rgba(235, 221, 196, 0.55) 55%, rgba(198, 174, 134, 0.36) 100%),
+    linear-gradient(180deg, #E5D6BC 0%, #EFE4D0 16%, #EFE4D0 84%, #E2D2B6 100%);
+  border-top: 1px solid rgba(177, 145, 84, 0.28);
+  border-bottom: 1px solid rgba(177, 145, 84, 0.28);
+  box-shadow:
+    inset 0 28px 54px -20px rgba(89, 17, 21, 0.12),
+    inset 0 -28px 54px -20px rgba(89, 17, 21, 0.12);
   position: relative;
+  overflow: hidden;
+}
+
+.presentation-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.065'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+.presentation-section .container {
+  position: relative;
+  z-index: 2;
 }
 
 .presentation-grid {
@@ -566,7 +589,13 @@ img {
   margin-bottom: 20px;
 }
 
+.presentation-info-col {
+  position: relative;
+  isolation: isolate;
+}
+
 .presentation-highlight-box {
+  position: relative;
   background: var(--bg-warm-card);
   border-left: 3px solid var(--color-gold);
   padding: 18px 22px;
@@ -575,6 +604,11 @@ img {
   font-size: 0.92rem;
   color: var(--color-bordeaux-dark);
   font-style: italic;
+  box-shadow: 0 10px 24px -6px rgba(23, 3, 4, 0.12);
+}
+
+.presentation-info-col .btn-bordeaux {
+  position: relative;
 }
 
 /* Coluna 2 da Apresentação */
@@ -585,11 +619,13 @@ img {
 .presentation-main-frame {
   position: relative;
   border-radius: 0;
-  overflow: visible;
+  overflow: hidden;
   box-shadow: none;
   border: none;
   background: transparent;
-  padding: 10px 0;
+  padding: 0;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.72) 62%, transparent 95%);
+  mask-image: radial-gradient(closest-side at 50% 50%, #000000 32%, rgba(0, 0, 0, 0.72) 62%, transparent 95%);
 }
 
 .presentation-main-frame img {
@@ -597,6 +633,8 @@ img {
   height: auto;
   object-fit: contain;
   display: block;
+  opacity: 0.72;
+  filter: saturate(0.88) contrast(0.98);
 }
 
 .presentation-features-grid {
@@ -604,17 +642,47 @@ img {
   grid-template-columns: 1fr 1fr;
   gap: 18px;
   margin-top: 24px;
+  position: relative;
+  isolation: isolate;
 }
 
 .presentation-feature-card {
+  position: relative;
   background: #FFFFFF;
   padding: 20px;
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow-sm);
+  box-shadow: 0 10px 24px -6px rgba(23, 3, 4, 0.14);
   border: 1px solid var(--bg-warm-border);
   display: flex;
   gap: 14px;
   align-items: flex-start;
+  transition: transform var(--transition-normal), box-shadow var(--transition-normal);
+}
+
+.presentation-feature-card::after,
+.presentation-highlight-box::after,
+.presentation-info-col .btn-bordeaux::after {
+  content: '';
+  position: absolute;
+  left: 8%;
+  right: 4%;
+  bottom: -6px;
+  height: 18px;
+  background: radial-gradient(ellipse at 55% 50%, rgba(23, 3, 4, 0.34) 0%, rgba(44, 7, 10, 0.16) 55%, transparent 80%);
+  transform: skewX(-12deg) rotate(-1.6deg);
+  filter: blur(8px);
+  z-index: -1;
+  pointer-events: none;
+  transition: transform var(--transition-normal), opacity var(--transition-normal);
+}
+
+.presentation-feature-card:hover {
+  transform: translateY(-3px);
+}
+
+.presentation-feature-card:hover::after,
+.presentation-info-col .btn-bordeaux:hover::after {
+  transform: skewX(-14deg) rotate(-2deg) scale(1.03);
 }
 
 .p-feature-icon {
@@ -818,18 +886,23 @@ img {
 
 .impact-visual-frame {
   position: relative;
-  border-radius: var(--radius-lg);
+  border-radius: 0;
   overflow: hidden;
-  border: 1px solid rgba(217, 197, 157, 0.3);
-  box-shadow: 0 25px 60px rgba(0, 0, 0, 0.6);
-  aspect-ratio: 4 / 5;
-  background: #1F0406;
+  border: none;
+  box-shadow: none;
+  aspect-ratio: 3 / 4;
+  background: transparent;
+  -webkit-mask-image: radial-gradient(closest-side at 50% 48%, #000000 34%, rgba(0, 0, 0, 0.72) 64%, transparent 96%);
+  mask-image: radial-gradient(closest-side at 50% 48%, #000000 34%, rgba(0, 0, 0, 0.72) 64%, transparent 96%);
 }
 
 .impact-visual-frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  opacity: 0.78;
+  filter: saturate(0.92) contrast(1.03);
 }
 
 .impact-title {

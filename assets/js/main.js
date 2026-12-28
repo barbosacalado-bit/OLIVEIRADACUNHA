@@ -78,7 +78,7 @@ document.addEventListener('DOMContentLoaded', () => {
       }
 
       // Prepara mensagem amigável para envio ou feedback
-      const formattedText = `Olá, advocacia Oliveira da Cunha. Meu nome é ${name}. Gostaria de atendimento na área de ${area}. Meu contato: ${phone}. Resumo da demanda: ${message || 'Não informado.'}`;
+      const formattedText = `Olá, Advocacia Oliveira da Cunha. Meu nome é ${name}. Gostaria de atendimento na área de ${area}. Meu contato: ${phone}. Resumo da demanda: ${message || 'Não informado.'}`;
       
       // Feedback visual elegante
       if (formSuccess) {
