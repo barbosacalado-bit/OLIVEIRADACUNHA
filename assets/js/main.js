@@ -37,12 +37,23 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  // 3. Smooth Scroll with Header Offset
+  // 3. Smooth Scroll with Header Offset & Active Pill State
+  const desktopNavLinks = document.querySelectorAll('.nav-desktop .nav-link');
+  const setActiveNavLink = (targetHref) => {
+    desktopNavLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === targetHref);
+    });
+  };
+
   document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     anchor.addEventListener('click', function(e) {
       const targetId = this.getAttribute('href');
       if (targetId === '#' || targetId === '') return;
-      
+
+      if (this.classList.contains('nav-link')) {
+        setActiveNavLink(targetId);
+      }
+
       const targetElement = document.querySelector(targetId);
       if (targetElement) {
         e.preventDefault();
@@ -57,6 +68,28 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   });
+
+  // Scroll-spy para atualizar a pílula ativa conforme a seção visível
+  const navTargets = Array.from(desktopNavLinks)
+    .map(link => ({
+      href: link.getAttribute('href'),
+      el: document.querySelector(link.getAttribute('href'))
+    }))
+    .filter(item => item.el);
+
+  const updateActiveOnScroll = () => {
+    const scrollPos = window.scrollY + 140;
+    const sortedTargets = [...navTargets].sort((a, b) => a.el.offsetTop - b.el.offsetTop);
+    let currentHref = '#inicio';
+    for (const item of sortedTargets) {
+      if (item.el.offsetTop <= scrollPos) {
+        currentHref = item.href;
+      }
+    }
+    setActiveNavLink(currentHref);
+  };
+  window.addEventListener('scroll', updateActiveOnScroll, { passive: true });
+  updateActiveOnScroll();
 
   // 4. Contact Form Handling & WhatsApp Integration
   const contactForm = document.getElementById('contactForm');
@@ -114,5 +147,30 @@ document.addEventListener('DOMContentLoaded', () => {
   } else {
     // Fallback para navegadores legados
     revealElements.forEach(el => el.classList.add('is-revealed'));
+  }
+
+  // 6. Interação de curtida nos cards do Instagram
+  document.querySelectorAll('.ig-like-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const baseCount = parseInt(btn.dataset.count || '0', 10);
+      const isLiked = btn.classList.toggle('liked');
+      const countEl = btn.querySelector('.ig-like-count');
+      if (countEl) {
+        countEl.textContent = isLiked ? baseCount + 1 : baseCount;
+      }
+    });
+  });
+
+  // 7. Expandir / Recolher todos os artigos jurídicos
+  const articlesGrid = document.getElementById('articlesGrid');
+  const toggleArticlesBtn = document.getElementById('toggleAllArticlesBtn');
+  if (articlesGrid && toggleArticlesBtn) {
+    toggleArticlesBtn.addEventListener('click', () => {
+      const isExpanded = articlesGrid.classList.toggle('is-expanded');
+      const labelEl = toggleArticlesBtn.querySelector('span');
+      if (labelEl) {
+        labelEl.textContent = isExpanded ? 'Mostrar Apenas Destaques' : 'Ver Todos os Artigos';
+      }
+    });
   }
 });
