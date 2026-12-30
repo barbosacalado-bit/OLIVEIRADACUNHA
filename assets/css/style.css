@@ -503,75 +503,50 @@ img {
     contrast(1.07);
 }
 
-/* Divisor Padrão: Faixas Entrelaçadas na Paleta */
+/* Divisor Arquitetônico Premium: Filete Fino em Ouro com Detalhe Central */
 .section-interlace-divider {
-  --divider-target: var(--bg-warm-light);
   position: absolute;
-  bottom: -1px;
-  left: 0;
-  width: 100%;
-  overflow: hidden;
-  line-height: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, calc(100% - 48px));
+  height: 1px;
+  background: linear-gradient(90deg, transparent 0%, rgba(177, 145, 84, 0.25) 18%, rgba(177, 145, 84, 0.55) 50%, rgba(177, 145, 84, 0.25) 82%, transparent 100%);
   z-index: 3;
   pointer-events: none;
 }
 
+.section-interlace-divider::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 6px;
+  height: 6px;
+  background: var(--color-gold);
+  transform: translate(-50%, -50%) rotate(45deg);
+  box-shadow: 0 0 0 4px var(--bg-warm-light);
+}
+
 .section-interlace-divider svg {
-  position: relative;
-  display: block;
-  width: calc(100% + 2px);
-  height: 112px;
-}
-
-.section-interlace-divider .interlace-band-champagne {
-  fill: #1D1D1F;
-}
-
-.section-interlace-divider .interlace-band-gold {
-  fill: rgba(177, 145, 84, 0.72);
-}
-
-.hero-section .section-interlace-divider .interlace-band-champagne,
-.contact-section .section-interlace-divider .interlace-band-champagne {
-  fill: var(--color-bordeaux);
-}
-
-.hero-section .section-interlace-divider .interlace-band-gold,
-.contact-section .section-interlace-divider .interlace-band-gold {
-  fill: rgba(177, 145, 84, 0.58);
-}
-
-.section-interlace-divider .interlace-thread-gold,
-.section-interlace-divider .interlace-thread-champagne {
   display: none;
 }
 
-.section-interlace-divider .interlace-fill {
-  fill: var(--divider-target);
+/* Oculta o divisor onde já existe card ou barra flutuante fazendo a transição */
+.hero-section .section-interlace-divider,
+.impact-section .section-interlace-divider,
+.contact-section .section-interlace-divider {
+  display: none;
 }
 
-.section-interlace-divider.to-cream {
-  --divider-target: var(--bg-warm-light);
+/* Ajuste do contorno do detalhe central em transições para fundo branco ou escuro */
+.section-interlace-divider.to-white::after {
+  box-shadow: 0 0 0 4px #FFFFFF;
 }
 
-.section-interlace-divider.to-white {
-  --divider-target: #FFFFFF;
-}
-
-.section-interlace-divider.to-champagne {
-  --divider-target: #F3ECE0;
-}
-
-.section-interlace-divider.to-bordeaux {
-  --divider-target: #2A0507;
-}
-
-.section-interlace-divider.to-contact-bordeaux {
-  --divider-target: #260506;
-}
-
-.section-interlace-divider.to-footer-bordeaux {
-  --divider-target: #2B0709;
+.section-interlace-divider.to-contact-bordeaux::after,
+.section-interlace-divider.to-footer-bordeaux::after {
+  box-shadow: 0 0 0 4px rgba(177, 145, 84, 0.16);
 }
 
 /* ===================================================================
@@ -1064,11 +1039,11 @@ img {
 }
 
 .impact-floating-card {
-  background: linear-gradient(135deg, rgba(177, 145, 84, 0.5) 0%, rgba(142, 112, 54, 0.5) 100%), #FAF8F5;
+  background: linear-gradient(135deg, rgba(177, 145, 84, 0.25) 0%, rgba(142, 112, 54, 0.25) 100%), #FAF8F5;
   border-radius: var(--radius-md);
   padding: 40px 48px;
-  box-shadow: 0 22px 52px rgba(44, 7, 10, 0.18);
-  border: 1px solid rgba(177, 145, 84, 0.55);
+  box-shadow: 0 22px 52px rgba(44, 7, 10, 0.14);
+  border: 1px solid rgba(177, 145, 84, 0.35);
   display: grid;
   grid-template-columns: 1.3fr 0.7fr;
   align-items: center;
@@ -1107,7 +1082,7 @@ img {
    SEÇÃO 05 — COMO FUNCIONA O ATENDIMENTO (3 Etapas)
    =================================================================== */
 .process-section {
-  padding: 90px 0 160px 0;
+  padding: 90px 0 100px 0;
   background-color: var(--bg-warm-light);
   position: relative;
 }
@@ -1601,7 +1576,7 @@ textarea.form-control {
    =================================================================== */
 .articles-section {
   position: relative;
-  padding: 100px 0 160px 0;
+  padding: 100px 0 110px 0;
   background-color: #FFFFFF;
 }
 
