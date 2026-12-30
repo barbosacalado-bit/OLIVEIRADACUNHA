@@ -503,9 +503,86 @@ img {
     contrast(1.07);
 }
 
-/* Divisor Minimalista Editorial: Sem ornamentos — apenas transições limpas de superfície */
+/* Divisor Editorial com Símbolo Oficial (logo-symbol.png) em cada transição de faixa */
+main > section,
+.hero-overlapping-wrapper {
+  position: relative;
+}
+
 .section-interlace-divider {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.section-interlace-divider svg {
   display: none;
+}
+
+.hero-section .section-interlace-divider {
+  display: none;
+}
+
+.section-interlace-divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 1.2px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(177, 145, 84, 0.22) 15%,
+    rgba(177, 145, 84, 0.75) calc(50% - 30px),
+    transparent calc(50% - 30px),
+    transparent calc(50% + 30px),
+    rgba(177, 145, 84, 0.75) calc(50% + 30px),
+    rgba(177, 145, 84, 0.22) 85%,
+    transparent 100%
+  );
+}
+
+.section-interlace-divider::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 44px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background-color: var(--color-bordeaux);
+  border: 1.5px solid var(--color-gold);
+  background-image: url("../images/logo-symbol.png");
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 25px auto;
+  box-shadow: 0 0 0 4px rgba(177, 145, 84, 0.14), 0 3px 10px rgba(58, 11, 14, 0.28);
+}
+
+.section-interlace-divider.to-contact-bordeaux::before,
+.section-interlace-divider.to-footer-bordeaux::before {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(217, 197, 157, 0.2) 15%,
+    rgba(217, 197, 157, 0.72) calc(50% - 30px),
+    transparent calc(50% - 30px),
+    transparent calc(50% + 30px),
+    rgba(217, 197, 157, 0.72) calc(50% + 30px),
+    rgba(217, 197, 157, 0.2) 85%,
+    transparent 100%
+  );
+}
+
+.section-interlace-divider.to-contact-bordeaux::after,
+.section-interlace-divider.to-footer-bordeaux::after {
+  box-shadow: 0 0 0 4px rgba(217, 197, 157, 0.16), 0 3px 12px rgba(0, 0, 0, 0.42);
 }
 
 /* ===================================================================
@@ -928,7 +1005,7 @@ img {
   background:
     radial-gradient(ellipse 38% 65% at 74% 52%, #D2BEA6 0%, rgba(205, 183, 159, 0.5) 52%, transparent 80%),
     linear-gradient(135deg, #D8C6B0 0%, #CDB79F 54%, #C1AB93 100%);
-  box-shadow: inset 0 1px 0 rgba(177, 145, 84, 0.22), inset 0 18px 36px -22px rgba(44, 7, 10, 0.14);
+  box-shadow: inset 0 18px 36px -22px rgba(44, 7, 10, 0.14);
   color: var(--text-body);
   padding: 72px 0 128px 0;
   overflow: visible;
@@ -1356,16 +1433,12 @@ textarea.form-control {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: linear-gradient(135deg, var(--color-bordeaux) 0%, var(--color-bordeaux-dark) 100%);
-  color: var(--color-champagne-light);
+  background-color: var(--color-bordeaux);
+  background-image: url("../images/logo-symbol.png"), linear-gradient(135deg, var(--color-bordeaux) 0%, var(--color-bordeaux-dark) 100%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 20px auto, 100% 100%;
   border: 1.5px solid var(--color-gold);
-  font-family: var(--font-heading);
-  font-size: 0.72rem;
-  font-weight: 600;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  letter-spacing: 0.04em;
   flex-shrink: 0;
 }
 
@@ -1615,26 +1688,23 @@ textarea.form-control {
   width: 34px;
   height: 34px;
   border-radius: 50%;
-  background: rgba(177, 145, 84, 0.1);
-  color: var(--color-gold-dark);
-  border: 1px solid rgba(177, 145, 84, 0.32);
-  display: flex;
-  align-items: center;
-  justify-content: center;
+  background-color: var(--color-bordeaux);
+  background-image: url("../images/logo-symbol.png"), linear-gradient(135deg, var(--color-bordeaux) 0%, var(--color-bordeaux-dark) 100%);
+  background-repeat: no-repeat;
+  background-position: center;
+  background-size: 20px auto, 100% 100%;
+  border: 1.5px solid var(--color-gold);
   flex-shrink: 0;
-  box-shadow: none;
-  transition: background var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+  transition: transform var(--transition-fast), box-shadow var(--transition-fast);
 }
 
 .article-banner-icon svg {
-  width: 16px;
-  height: 16px;
+  display: none;
 }
 
 .article-card:hover .article-banner-icon {
-  background: var(--color-bordeaux);
-  color: var(--color-champagne-light);
-  border-color: var(--color-bordeaux);
+  transform: scale(1.06);
+  box-shadow: 0 2px 8px rgba(89, 17, 21, 0.25);
 }
 
 .article-card-body {
