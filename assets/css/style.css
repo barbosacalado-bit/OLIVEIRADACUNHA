@@ -503,50 +503,9 @@ img {
     contrast(1.07);
 }
 
-/* Divisor Arquitetônico Premium: Filete Fino em Ouro com Detalhe Central */
+/* Divisor Minimalista Editorial: Sem ornamentos — apenas transições limpas de superfície */
 .section-interlace-divider {
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: min(1200px, calc(100% - 48px));
-  height: 1px;
-  background: linear-gradient(90deg, transparent 0%, rgba(177, 145, 84, 0.25) 18%, rgba(177, 145, 84, 0.55) 50%, rgba(177, 145, 84, 0.25) 82%, transparent 100%);
-  z-index: 3;
-  pointer-events: none;
-}
-
-.section-interlace-divider::after {
-  content: '';
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 6px;
-  height: 6px;
-  background: var(--color-gold);
-  transform: translate(-50%, -50%) rotate(45deg);
-  box-shadow: 0 0 0 4px var(--bg-warm-light);
-}
-
-.section-interlace-divider svg {
   display: none;
-}
-
-/* Oculta o divisor onde já existe card ou barra flutuante fazendo a transição */
-.hero-section .section-interlace-divider,
-.impact-section .section-interlace-divider,
-.contact-section .section-interlace-divider {
-  display: none;
-}
-
-/* Ajuste do contorno do detalhe central em transições para fundo branco ou escuro */
-.section-interlace-divider.to-white::after {
-  box-shadow: 0 0 0 4px #FFFFFF;
-}
-
-.section-interlace-divider.to-contact-bordeaux::after,
-.section-interlace-divider.to-footer-bordeaux::after {
-  box-shadow: 0 0 0 4px rgba(177, 145, 84, 0.16);
 }
 
 /* ===================================================================
@@ -969,6 +928,7 @@ img {
   background:
     radial-gradient(ellipse 38% 65% at 74% 52%, #D2BEA6 0%, rgba(205, 183, 159, 0.5) 52%, transparent 80%),
     linear-gradient(135deg, #D8C6B0 0%, #CDB79F 54%, #C1AB93 100%);
+  box-shadow: inset 0 1px 0 rgba(177, 145, 84, 0.22), inset 0 18px 36px -22px rgba(44, 7, 10, 0.14);
   color: var(--text-body);
   padding: 72px 0 128px 0;
   overflow: visible;
@@ -1169,6 +1129,7 @@ img {
 .contact-section {
   position: relative;
   background: linear-gradient(135deg, #2E0608 0%, #1A0304 100%);
+  box-shadow: inset 0 1px 0 rgba(217, 197, 157, 0.16), inset 0 20px 40px -24px rgba(0, 0, 0, 0.45);
   color: #FFFFFF;
   padding: 110px 0 130px 0;
 }
@@ -1578,6 +1539,7 @@ textarea.form-control {
   position: relative;
   padding: 100px 0 110px 0;
   background-color: #FFFFFF;
+  border-top: 1px solid rgba(177, 145, 84, 0.14);
 }
 
 .articles-cards-grid {
@@ -1723,6 +1685,7 @@ textarea.form-control {
    =================================================================== */
 .site-footer {
   background: radial-gradient(circle at 50% 0%, #3D0B0E 0%, #1A0304 100%);
+  box-shadow: inset 0 1px 0 rgba(217, 197, 157, 0.16), inset 0 20px 40px -24px rgba(0, 0, 0, 0.45);
   color: #FFFFFF;
   padding-top: 80px;
   padding-bottom: 40px;
