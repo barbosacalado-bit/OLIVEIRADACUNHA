@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Área Restrita — Advocacia Oliveira da Cunha</title>
+
+  <link rel="icon" type="image/png" href="assets/images/logo.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/admin.css?v=20261231-1">
+</head>
+<body>
+
+  <!-- ===================================================================
+       TELA DE ENTRADA POR PIN
+       =================================================================== -->
+  <section id="pinGate" class="pin-gate" aria-label="Acesso Restrito">
+    <div class="pin-card">
+      <div class="pin-logo-wrap">
+        <img id="pinBrandSymbol" src="assets/images/logo-symbol.png" alt="Brasão">
+      </div>
+      <div class="pin-kicker">Área Restrita</div>
+      <h1 id="pinBrandTitle" class="pin-title">Advocacia Oliveira da Cunha</h1>
+      <p class="pin-desc">Informe seu PIN de acesso para acompanhar os andamentos processuais.</p>
+
+      <form id="pinForm" autocomplete="off">
+        <div class="pin-field-group">
+          <label for="pinInput">PIN de Acesso</label>
+          <div class="pin-input-wrap">
+            <input type="password" id="pinInput" class="pin-input" placeholder="Digite o PIN" required autofocus>
+            <button type="button" id="pinToggle" class="pin-toggle-btn" aria-label="Mostrar ou ocultar PIN">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                <circle cx="12" cy="12" r="3"></circle>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <div id="pinError" class="pin-error hidden">PIN incorreto. Verifique maiúsculas, minúsculas e caracteres especiais.</div>
+
+        <button type="submit" class="btn-primary-adm">Entrar na Área Restrita</button>
+      </form>
+
+      <a id="pinBackLink" href="index.html" class="pin-back-link">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <polyline points="15 18 9 12 15 6"></polyline>
+        </svg>
+        Voltar ao site institucional
+      </a>
+    </div>
+  </section>
+
+  <!-- ===================================================================
+       PAINEL PRINCIPAL
+       =================================================================== -->
+  <div id="adminApp" class="hidden">
+    <header class="adm-header">
+      <div class="adm-header-inner">
+        <div class="adm-brand">
+          <div class="adm-brand-badge">
+            <img id="brandSymbol" src="assets/images/logo-symbol.png" alt="Símbolo">
+          </div>
+          <div>
+            <div id="brandName" class="adm-brand-title">Advocacia Oliveira da Cunha</div>
+            <div id="brandSubtitle" class="adm-brand-sub">Área Restrita • Andamentos Processuais</div>
+          </div>
+        </div>
+
+        <div class="adm-header-actions">
+          <span class="adm-pill-env">Ambiente Local</span>
+          <button type="button" id="newRecordBtn" class="btn-adm-gold">+ Novo Registro</button>
+          <a id="backToSiteBtn" href="index.html" class="btn-adm-ghost">Voltar ao Site</a>
+          <button type="button" id="lockBtn" class="btn-adm-ghost">Bloquear</button>
+        </div>
+      </div>
+    </header>
+
+    <main class="adm-container">
+      <!-- KPIs Clicáveis -->
+      <section id="kpiGrid" class="adm-kpis" aria-label="Resumo rápido">
+        <button type="button" class="kpi-card active" data-filter="all">
+          <div class="kpi-label"><span>Total de Andamentos</span></div>
+          <div id="kpiAll" class="kpi-value">0</div>
+        </button>
+        <button type="button" class="kpi-card kpi-unread" data-filter="unread">
+          <div class="kpi-label"><span>Não Vistos</span></div>
+          <div id="kpiUnread" class="kpi-value">0</div>
+        </button>
+        <button type="button" class="kpi-card" data-filter="important">
+          <div class="kpi-label"><span>Marcados como Importantes</span></div>
+          <div id="kpiImportant" class="kpi-value">0</div>
+        </button>
+        <button type="button" class="kpi-card" data-filter="ABASP">
+          <div class="kpi-label"><span>Convênio ABASP</span></div>
+          <div id="kpiAbasp" class="kpi-value">0</div>
+        </button>
+      </section>
+
+      <!-- Busca + Filtros -->
+      <section class="adm-toolbar">
+        <div class="adm-search-wrap">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="search" id="searchInput" class="adm-search-input" placeholder="Buscar por número CNJ, cliente, tribunal ou texto...">
+        </div>
+
+        <div id="filterPills" class="adm-filter-pills">
+          <button type="button" class="filter-pill active" data-filter="all">Todos</button>
+          <button type="button" class="filter-pill" data-filter="unread">Não vistos</button>
+          <button type="button" class="filter-pill" data-filter="important">Importantes</button>
+          <button type="button" class="filter-pill" data-filter="ABASP">ABASP</button>
+          <button type="button" class="filter-pill" data-filter="Particular">Particular</button>
+        </div>
+      </section>
+
+      <!-- Caixa de Entrada + Leitor -->
+      <section class="adm-workspace">
+        <aside class="adm-list-panel" aria-label="Lista de andamentos">
+          <div class="adm-list-header">
+            <span>Movimentações</span>
+            <span id="listCount">0 andamentos</span>
+          </div>
+          <div id="movementsList" class="adm-list-scroll"></div>
+        </aside>
+
+        <article id="readerPanel" class="adm-reader-panel" aria-label="Detalhes do andamento"></article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Modal: Novo Registro Manual -->
+  <div id="newModal" class="adm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="newModalTitle">
+    <div class="adm-modal">
+      <h2 id="newModalTitle" class="adm-modal-title">Novo Registro de Andamento</h2>
+      <form id="newForm">
+        <div class="form-grid">
+          <div class="form-field">
+            <label for="newCnj">Número CNJ</label>
+            <input type="text" id="newCnj" placeholder="0000000-00.0000.0.00.0000" required>
+          </div>
+          <div class="form-field">
+            <label for="newOrigin">Origem</label>
+            <select id="newOrigin">
+              <option value="ABASP">ABASP</option>
+              <option value="Particular">Particular</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="newClient">Cliente / Parte</label>
+            <input type="text" id="newClient" placeholder="Nome do cliente">
+          </div>
+          <div class="form-field">
+            <label for="newCourt">Tribunal / Órgão</label>
+            <input type="text" id="newCourt" placeholder="Ex.: TRF-3, TJSP, INSS">
+          </div>
+          <div class="form-field full">
+            <label for="newSubject">Assunto / Título</label>
+            <input type="text" id="newSubject" placeholder="Ex.: Juntada de documento ou despacho" required>
+          </div>
+          <div class="form-field full">
+            <label for="newBody">Descrição do Andamento</label>
+            <textarea id="newBody" rows="4" placeholder="Cole ou escreva o texto da movimentação..." required></textarea>
+          </div>
+          <div class="form-field full" style="flex-direction: row; align-items: center; gap: 8px;">
+            <input type="checkbox" id="newImportant" style="width: auto;">
+            <label for="newImportant" style="text-transform: none; letter-spacing: 0; font-size: 0.84rem; color: #2C2221;">Marcar como importante</label>
+          </div>
+        </div>
+        <div class="adm-modal-actions">
+          <button type="button" id="cancelNewBtn" class="btn-cancel">Cancelar</button>
+          <button type="submit" class="btn-adm-gold">Salvar Registro</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmação de Exclusão -->
+  <div id="deleteModal" class="adm-modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="deleteModalTitle">
+    <div class="adm-modal" style="max-width: 400px;">
+      <h2 id="deleteModalTitle" class="adm-modal-title">Excluir Andamento?</h2>
+      <p style="font-size: 0.88rem; color: #6E5E59;">Esta movimentação será removida da lista do painel.</p>
+      <div class="adm-modal-actions">
+        <button type="button" id="cancelDeleteBtn" class="btn-cancel">Cancelar</button>
+        <button type="button" id="confirmDeleteBtn" class="btn-danger-solid">Excluir</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/js/admin-config.js?v=20261231-2"></script>
+  <script src="assets/js/real-preview-data.js?v=20261231-1"></script>
+  <script src="assets/js/admin.js?v=20261231-2"></script>
+</body>
+</html>
